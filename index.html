@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slide Extractor</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main>
+<h1>Slide Extractor</h1>
+<p class="sub">Turn lecture videos into a PDF of slides. Everything runs in your browser: your videos never leave your computer.</p>
+
+<label id="drop" for="files" tabindex="-1">
+  <strong>Drop your videos here, or click to choose</strong>
+  <span>MP4, WebM, MOV or .ts. You can add several at once.</span>
+  <input id="files" type="file" accept="video/*,.ts,.m2ts,.mts" multiple>
+</label>
+<div id="queue" class="sub" style="margin:12px 0 0"></div>
+<div id="tsopt" hidden class="sub" style="margin:8px 0 0">
+  <label><input id="tsjoin" type="checkbox"> These .ts files are pieces of one video: join them in name order</label>
+</div>
+
+<div id="cropbox" hidden>
+  <p class="sub">Drag a box around the slide only. Everything outside it (camera, black bars) is ignored and left out of the result. The same box is used for all videos.</p>
+  <div id="stage"><canvas id="prev"></canvas><div id="sel" hidden></div></div>
+  <div style="margin-top:8px"><button id="reset" class="alt" type="button">Use full frame</button></div>
+</div>
+
+<div class="opts">
+  <label class="f">Check a frame every (seconds)
+    <input id="step" type="number" min="0.5" max="30" step="0.5" value="2">
+  </label>
+  <label class="f"><span>Sensitivity: <b id="sensv">1.5</b>% of the picture must change</span>
+    <input id="sens" type="range" min="0.2" max="10" step="0.1" value="1.5">
+  </label>
+  <label class="f" style="flex-direction:row;align-items:center;gap:8px;color:var(--ink)"><input id="merge" type="checkbox" checked> Merge slides that appear step by step</label>
+  <button id="go" disabled>Extract slides</button>
+  <button id="stop" class="alt" hidden>Stop</button>
+</div>
+<div class="bar" hidden id="barw"><i id="bar"></i></div>
+<div id="status" role="status"></div>
+<div id="results"></div>
+
+<p class="note">Too many slides (animations, cursor)? Move the sensitivity right. Missing slides? Move it left or check more often. Remove any unwanted slide with the × before downloading.</p>
+</main>
+
+<script src="js/util.js"></script>
+<script src="js/pdf.js"></script>
+<script src="js/zip.js"></script>
+<script src="js/ts.js"></script>
+<script src="js/extract.js"></script>
+<script src="js/input.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>
